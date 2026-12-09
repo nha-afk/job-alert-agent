@@ -95,7 +95,7 @@ pays concerné fait foi.
 
 L'agent tourne ensuite automatiquement toutes les heures.
 
-## 4. Alternative : lancer sur votre PC Windows
+## 4. Mode mixte : GitHub **et** votre PC Windows
 
 ```bash
 python -m pip install -r requirements.txt
@@ -109,9 +109,24 @@ python job_alert.py --test
 
 ### Exécution automatique (Planificateur de tâches Windows)
 
-C'est le mode **le plus fiable** : LinkedIn tolère beaucoup mieux une adresse résidentielle
-que les serveurs de GitHub, auxquels il refuse la lecture des annonces. Contrepartie :
-l'agent ne tourne que lorsque votre PC est allumé.
+Les deux environnements font tourner le même agent et **partagent leur mémoire** via le
+dépôt, où `seen_jobs.json` est versionné. Aucune offre n'arrive donc en double, quel que
+soit celui des deux qui la trouve en premier.
+
+Pourquoi les deux : LinkedIn répond depuis une adresse résidentielle mais bloque les
+serveurs de GitHub, dont l'adresse IP change à chaque exécution et provient de plages
+partagées par des milliers de robots. Et les deux sources ne se recouvrent pas du tout.
+
+| Mesure du 2026-12-09 | LinkedIn | Adzuna | En commun |
+|---|---|---|---|
+| Offres (fenêtre de 14 h) | 78 | 15 | **0** |
+| Employeurs distincts | 72 | 14 | **0** |
+| Paris | 50 | 1 | |
+| Londres | 19 | 14 | |
+| Casablanca · Lagos · Cape Town | 9 | 0 | |
+
+GitHub assure donc le socle en continu, même PC éteint ; votre PC apporte LinkedIn — et
+avec lui Paris et l'Afrique — dès qu'il est allumé.
 
 Trois scripts dans `windows/`, à lancer depuis le dossier du projet. Aucun droit
 administrateur n'est requis, et aucun mot de passe n'est enregistré.
@@ -127,7 +142,7 @@ Options : `-Minutes 30` pour accélérer le rythme, `-NomTache "..."` pour renom
 | Rythme | toutes les heures, dès l'ouverture de session (+ 2 min, le temps que le réseau monte) |
 | Rattrapage | oui — un passage manqué PC éteint est repris dès que possible |
 | Si un passage traîne | abandon au bout de 30 min, 2 nouvelles tentatives espacées de 5 min |
-| Mémoire | `%LOCALAPPDATA%\job-alert-agent\seen_jobs.json`, hors du dépôt |
+| Mémoire | partagée avec GitHub via le dépôt (voir ci-dessous) |
 | Journaux | `logs/agent-AAAA-MM.log`, purgés après 6 mois |
 
 Pour tester sans rien envoyer sur Telegram, ou retirer la tâche :
@@ -139,13 +154,31 @@ Pour tester sans rien envoyer sur Telegram, ou retirer la tâche :
 .\windows\uninstall-task.ps1
 ```
 
-> **Désactivez la planification GitHub** avant de basculer. Les deux agents ont des mémoires
-> séparées : s'ils tournent ensemble, chaque offre arrive **deux fois**. Onglet Actions du
-> dépôt → *Job alerts* → bouton `...` → *Disable workflow*. `uninstall-task.ps1` rappelle
-> comment revenir en arrière.
+### Comment la mémoire reste partagée
 
-La variable d'environnement `JOB_ALERT_STATE` déplace la mémoire ; c'est ce qui permet aux
-deux modes de coexister sans se marcher dessus.
+Le passage local tourne dans un **clone dédié**, sous `%LOCALAPPDATA%\job-alert-agent\repo`,
+et non dans votre dossier de travail. Trois raisons : vos modifications en cours ne sont
+jamais perturbées, vos commits locaux ne risquent pas d'être poussés par mégarde, et le
+clone récupère à chaque passage la dernière version publiée du code.
+
+Le déroulé d'un passage local :
+
+1. `git fetch` puis `reset --hard origin/main` — la mémoire distante fait foi ;
+2. lecture des identifiants dans le `.env` de votre dossier de travail (le clone n'en
+   reçoit **pas** de copie, pour ne pas disperser vos jetons sur le disque) ;
+3. exécution de l'agent, mémoire pointée sur celle du clone via `JOB_ALERT_STATE` ;
+4. `commit` et `push` de la mémoire, avec 3 tentatives si un passage GitHub a poussé
+   entre-temps.
+
+Dans l'historique du dépôt, on distingue les deux origines :
+
+```
+b245051  job-alert-agent (local)   Memoire de l'agent (local) [skip ci]
+3c2aea8  github-actions[bot]       Memoire de l'agent [skip ci]
+```
+
+Si le push échoue (pas d'identifiants git disponibles pour la tâche planifiée), le passage
+réussit quand même : au pire quelques offres seront renvoyées une fois.
 
 ## Commandes utiles
 

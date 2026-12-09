@@ -1,76 +1,145 @@
-# Lance l'agent d'alertes emploi. Appele par le Planificateur de taches Windows
-# (voir install-task.ps1), ou a la main pour tester.
+# Lance l'agent d'alertes emploi en MODE MIXTE.
 #
 #   .\windows\run-agent.ps1            # passage normal
 #   .\windows\run-agent.ps1 -DryRun    # sans rien envoyer sur Telegram
 #   .\windows\run-agent.ps1 -Heures 48 # elargit la fenetre de recherche
+#
+# MODE MIXTE : cette machine et GitHub font tourner le meme agent et PARTAGENT leur
+# memoire via le depot (seen_jobs.json y est versionne). Aucune offre n'arrive donc
+# en double, quel que soit celui des deux qui la trouve en premier.
+#
+# Interet : LinkedIn repond depuis une adresse residentielle mais bloque les serveurs
+# de GitHub. Mesure du 2026-12-09 : LinkedIn 78 offres, Adzuna 15, AUCUNE en commun.
+# GitHub assure donc le socle en continu, ce PC apporte LinkedIn quand il est allume.
+#
+# Le passage tourne dans un CLONE DEDIE, et non dans votre dossier de travail :
+#   - vos modifications en cours ne sont jamais perturbees ;
+#   - vos commits locaux ne risquent pas d'etre pousses par megarde ;
+#   - le clone recupere a chaque fois la derniere version publiee du code.
 
 [CmdletBinding()]
 param(
     [switch]$DryRun,
-    [int]$Heures = 0
+    [int]$Heures = 0,
+    # Dossier de travail, d'ou sont lus les identifiants (.env). Jamais modifie.
+    [string]$Projet = (Split-Path -Parent $PSScriptRoot),
+    [string]$Depot = "https://github.com/nha-afk/job-alert-agent.git"
 )
 
 $ErrorActionPreference = "Stop"
 
-$racine = Split-Path -Parent $PSScriptRoot
-$journaux = Join-Path $racine "logs"
+$clone    = Join-Path $env:LOCALAPPDATA "job-alert-agent\repo"
+$journaux = Join-Path $Projet "logs"
 if (-not (Test-Path $journaux)) { New-Item -ItemType Directory -Path $journaux | Out-Null }
 $journal = Join-Path $journaux ("agent-{0}.log" -f (Get-Date -Format "yyyy-MM"))
 
 function Write-Journal([string]$texte) {
-    $ligne = "[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $texte
-    Add-Content -Path $journal -Value $ligne -Encoding utf8
-    Write-Verbose $ligne
+    Add-Content -Path $journal -Encoding utf8 -Value ("[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $texte)
+}
+
+function Invoke-Git {
+    # git ecrit ses informations sur la sortie d'erreur ; sans redirection, PowerShell
+    # les prendrait pour des erreurs fatales a cause de $ErrorActionPreference = "Stop".
+    $sortie = & git @args 2>&1
+    return @{ Code = $LASTEXITCODE; Sortie = ($sortie -join "`n") }
 }
 
 # --- Python ------------------------------------------------------------------
-# Resolu a chaque passage plutot que code en dur : une mise a jour de Python
-# deplace son dossier (pythoncore-3.14-64 -> pythoncore-3.15-64...).
 function Resolve-Python {
-    foreach ($candidat in @("python.exe", "py.exe")) {
-        $trouve = Get-Command $candidat -ErrorAction SilentlyContinue
-        if ($trouve) { return $trouve.Source }
+    foreach ($c in @("python.exe", "py.exe")) {
+        $t = Get-Command $c -ErrorAction SilentlyContinue
+        if ($t) { return $t.Source }
     }
-    $motif = Join-Path $env:LOCALAPPDATA "Python\pythoncore-*\python.exe"
-    $local = Get-ChildItem $motif -ErrorAction SilentlyContinue |
+    $local = Get-ChildItem (Join-Path $env:LOCALAPPDATA "Python\pythoncore-*\python.exe") -ErrorAction SilentlyContinue |
              Sort-Object FullName -Descending | Select-Object -First 1
     if ($local) { return $local.FullName }
     return $null
 }
 
 $python = Resolve-Python
-if (-not $python) {
-    Write-Journal "ECHEC : Python introuvable. Reinstallez-le depuis python.org."
-    exit 2
+if (-not $python) { Write-Journal "ECHEC : Python introuvable."; exit 2 }
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Write-Journal "ECHEC : git introuvable."; exit 2 }
+
+Write-Journal "--- Passage demarre (mode mixte) ---"
+
+# --- 1. Clone dedie, aligne sur la derniere version publiee -------------------
+if (-not (Test-Path (Join-Path $clone ".git"))) {
+    Write-Journal "Creation du clone dedie : $clone"
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $clone) | Out-Null
+    $r = Invoke-Git clone --quiet $Depot $clone
+    if ($r.Code -ne 0) { Write-Journal "ECHEC du clone : $($r.Sortie)"; exit 3 }
 }
-
-# --- Execution ---------------------------------------------------------------
-# La memoire est stockee hors du depot, pour ne pas salir le dossier de travail
-# ni entrer en conflit avec le fichier que le workflow GitHub versionne.
-$env:JOB_ALERT_STATE = Join-Path $env:LOCALAPPDATA "job-alert-agent\seen_jobs.json"
-$env:PYTHONIOENCODING = "utf-8"   # sans quoi les emojis cassent la sortie Windows
-# PowerShell decode la sortie d'un programme externe avec l'encodage de la console,
-# et non celui du programme : sans cette ligne, les accents arrivent mutiles dans le
-# journal (« evaluees » devenait « ├⌐valu├⌐es »).
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-
-$arguments = @((Join-Path $racine "job_alert.py"))
-if ($DryRun)      { $arguments += "--dry-run" }
-if ($Heures -gt 0){ $arguments += @("--hours", $Heures) }
-
-Write-Journal ("--- Passage demarre ({0}) ---" -f (Split-Path -Leaf $python))
-Push-Location $racine
+Push-Location $clone
 try {
-    # 2>&1 fusionne la sortie d'erreur : tout est trace dans le meme journal.
-    & $python @arguments 2>&1 | ForEach-Object { Add-Content -Path $journal -Value $_ -Encoding utf8 }
+    # On recupere code ET memoire depuis GitHub. `reset --hard` est volontaire : la
+    # version distante fait foi, c'est ce qui garantit l'absence de doublons.
+    $r = Invoke-Git fetch --quiet origin main
+    if ($r.Code -ne 0) {
+        Write-Journal "AVERTISSEMENT : fetch impossible ($($r.Sortie)). On poursuit avec la copie locale."
+    } else {
+        Invoke-Git reset --hard --quiet origin/main | Out-Null
+    }
+    $version = (Invoke-Git rev-parse --short HEAD).Sortie.Trim()
+    Write-Journal "Code et memoire a la version $version"
+
+    # --- 2. Identifiants, lus depuis le dossier de travail --------------------
+    # Un seul .env fait reference : celui du projet. Le clone n'en recoit pas de copie,
+    # pour ne pas disperser vos jetons sur le disque.
+    $envFile = Join-Path $Projet ".env"
+    if (-not (Test-Path $envFile)) { Write-Journal "ECHEC : .env introuvable dans $Projet"; exit 4 }
+    foreach ($ligne in Get-Content $envFile -Encoding UTF8) {
+        $l = $ligne.Trim()
+        if (-not $l -or $l.StartsWith("#") -or -not $l.Contains("=")) { continue }
+        $nom = $l.Substring(0, $l.IndexOf("=")).Trim()
+        $val = $l.Substring($l.IndexOf("=") + 1).Trim().Trim('"').Trim("'")
+        if ($nom -and $val) { Set-Item -Path "Env:$nom" -Value $val }
+    }
+
+    # --- 3. Execution ---------------------------------------------------------
+    $env:JOB_ALERT_STATE = Join-Path $clone "seen_jobs.json"
+    $env:PYTHONIOENCODING = "utf-8"
+    # PowerShell decode la sortie d'un programme externe avec l'encodage de la console
+    # et non celui du programme : sans cette ligne les accents arrivent mutiles.
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+    $arguments = @((Join-Path $clone "job_alert.py"))
+    if ($DryRun)       { $arguments += "--dry-run" }
+    if ($Heures -gt 0) { $arguments += @("--hours", $Heures) }
+
+    & $python @arguments 2>&1 | ForEach-Object { Add-Content -Path $journal -Encoding utf8 -Value $_ }
     $code = $LASTEXITCODE
+
+    # --- 4. Partage de la memoire --------------------------------------------
+    if ($DryRun) {
+        Write-Journal "Passage a blanc : memoire non partagee."
+    } elseif ((Invoke-Git status --porcelain seen_jobs.json).Sortie.Trim()) {
+        Invoke-Git config user.name  "job-alert-agent (local)" | Out-Null
+        Invoke-Git config user.email "nha-afk@users.noreply.github.com" | Out-Null
+        $pousse = $false
+        foreach ($essai in 1..3) {
+            Invoke-Git add seen_jobs.json | Out-Null
+            Invoke-Git commit --quiet -m "Memoire de l'agent (local) [skip ci]" | Out-Null
+            if ((Invoke-Git push --quiet origin HEAD:main).Code -eq 0) {
+                Write-Journal "Memoire partagee avec GitHub (essai $essai)."
+                $pousse = $true; break
+            }
+            # Un passage GitHub a pousse entre-temps : on rejoue par-dessus.
+            Write-Journal "Push refuse, nouvelle tentative ($essai)."
+            Invoke-Git fetch --quiet origin main | Out-Null
+            Invoke-Git rebase --quiet -X ours origin/main | Out-Null
+            Start-Sleep -Seconds (3 * $essai)
+        }
+        if (-not $pousse) {
+            Write-Journal "AVERTISSEMENT : memoire non partagee. Certaines offres pourront etre renvoyees une fois."
+        }
+    } else {
+        Write-Journal "Memoire inchangee."
+    }
 }
 finally { Pop-Location }
 
-Write-Journal ("--- Passage termine (code {0}) ---" -f $code)
+Write-Journal "--- Passage termine (code $code) ---"
 
-# Les journaux de plus de 6 mois sont supprimes.
 Get-ChildItem $journaux -Filter "agent-*.log" -ErrorAction SilentlyContinue |
     Where-Object { $_.LastWriteTime -lt (Get-Date).AddMonths(-6) } |
     Remove-Item -Force -ErrorAction SilentlyContinue
