@@ -50,6 +50,10 @@ if (-not $python) {
 # ni entrer en conflit avec le fichier que le workflow GitHub versionne.
 $env:JOB_ALERT_STATE = Join-Path $env:LOCALAPPDATA "job-alert-agent\seen_jobs.json"
 $env:PYTHONIOENCODING = "utf-8"   # sans quoi les emojis cassent la sortie Windows
+# PowerShell decode la sortie d'un programme externe avec l'encodage de la console,
+# et non celui du programme : sans cette ligne, les accents arrivent mutiles dans le
+# journal (« evaluees » devenait « ├⌐valu├⌐es »).
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $arguments = @((Join-Path $racine "job_alert.py"))
 if ($DryRun)      { $arguments += "--dry-run" }

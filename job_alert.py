@@ -705,7 +705,10 @@ def main() -> int:
     accepted: dict[str, Job] = {}
     for job in sorted(unseen, key=lambda j: (job_filter.priority(j), j.source != "LinkedIn")):
         verdict, reason = job_filter.evaluate(job, fetcher)
-        if args.verbose or (args.dry_run and verdict):
+        # Les offres retenues sont TOUJOURS tracees : sans cela, le journal d'un passage
+        # reel ne dit pas ce qui a ete envoye, et seul un passage a blanc l'indiquait.
+        # Les rejets et les indecis restent reserves a --verbose, pour limiter le bruit.
+        if verdict or args.verbose:
             mark = {True: "OK ", False: "-- ", None: "?? "}[verdict]
             log(f"{mark}{job.title[:70]:70} | {job.company[:30]:30} | {reason}")
         if verdict is None:
