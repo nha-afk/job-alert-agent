@@ -753,12 +753,20 @@ def main() -> int:
         return 0
     if failing:
         others = [n for n in enabled_sources() if n not in failing]
-        suite = (f"Les autres sources ({', '.join(others)}) continuent."
-                 if others else
-                 "C'était la seule source active : la couverture de ce passage est partielle. "
-                 "Ajoutez une clé Adzuna ou Jooble pour ne plus dépendre de LinkedIn seul.")
-        _alert_once(state, now, args.dry_run, f"⚠️ Agent d'alertes emploi : source(s) bloquée(s) ou en "
-                    f"erreur lors du dernier passage : {', '.join(failing)}. {suite}")
+        if others:
+            # Blocage PARTIEL : une autre source a repondu, la couverture est assuree.
+            # On ne previent PAS sur Telegram. Depuis les serveurs de GitHub, LinkedIn
+            # est bloque a chaque passage : alerter quotidiennement pour une situation
+            # connue et sans remede noierait les vraies alertes. Le rapport quotidien
+            # en rend compte via le compteur « blocked ».
+            log(f"Source(s) bloquée(s) : {', '.join(failing)}. "
+                f"Les autres sources ({', '.join(others)}) ont pris le relais.")
+        else:
+            # Plus aucune source active : la couverture du passage est nulle, il faut prevenir.
+            _alert_once(state, now, args.dry_run,
+                        f"⚠️ Agent d'alertes emploi : {', '.join(failing)} bloquée lors du dernier "
+                        "passage, et c'était la seule source active : aucune offre n'a pu être "
+                        "collectée. Ajoutez une clé Adzuna ou Jooble pour ne plus en dépendre.")
 
     # Chaque offre n'est évaluée qu'une fois : acceptée ou rejetée, elle est mémorisée.
     job_filter = InfraFilter(cfg.get("job_filter", {}))
