@@ -42,17 +42,27 @@ $action = New-ScheduledTaskAction `
     -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $lanceur) `
     -WorkingDirectory $racine
 
-# --- Declencheur -------------------------------------------------------------
-# A l'ouverture de session, puis repete indefiniment. RepetitionDuration doit etre
-# une duree finie en PowerShell 5.1 : 10 ans font office d'infini.
-# -User est indispensable : sans lui, le declencheur vaut pour TOUS les comptes de la
-# machine, ce que Windows reserve aux administrateurs (« Access is denied »).
+# --- Declencheurs ------------------------------------------------------------
+# DEUX declencheurs, et c'est necessaire :
+#   1. un declencheur horaire autonome, qui demarre tout de suite. Attacher la
+#      repetition au seul declencheur d'ouverture de session ne suffit pas : pour
+#      une session DEJA ouverte, il ne se rejoue pas, et la tache n'a alors aucune
+#      prochaine execution (NextRunTime vide).
+#   2. un declencheur a l'ouverture de session, pour reprendre apres un redemarrage.
+# RepetitionDuration doit etre une duree finie en PowerShell 5.1 : 10 ans font
+# office d'infini.
+# -User est indispensable sur AtLogOn : sans lui le declencheur vaut pour TOUS les
+# comptes, ce que Windows reserve aux administrateurs ("Access is denied").
 $compte = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-$declencheur = New-ScheduledTaskTrigger -AtLogOn -User $compte
-$declencheur.Repetition = (New-ScheduledTaskTrigger -Once -At (Get-Date) `
+
+$horaire = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) `
     -RepetitionInterval (New-TimeSpan -Minutes $Minutes) `
-    -RepetitionDuration (New-TimeSpan -Days 3650)).Repetition
-$declencheur.Delay = "PT2M"   # 2 min apres l'ouverture, le temps que le reseau monte
+    -RepetitionDuration (New-TimeSpan -Days 3650)
+
+$ouverture = New-ScheduledTaskTrigger -AtLogOn -User $compte
+$ouverture.Delay = "PT2M"   # 2 min apres l'ouverture, le temps que le reseau monte
+
+$declencheur = @($horaire, $ouverture)
 
 # --- Reglages ----------------------------------------------------------------
 $optionsReveil = @{}
