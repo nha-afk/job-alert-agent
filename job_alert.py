@@ -22,6 +22,7 @@ import random
 import re
 import sys
 import time
+import traceback
 import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -52,6 +53,16 @@ REPORT_HOUR = 8  # heure (Paris) d'envoi du rapport quotidien
 # les comptes gratuits (3 à 5 par jour en pratique). On n'alerte donc qu'en dessous d'un
 # seuil réellement anormal, sans quoi le rapport quotidien crierait au loup chaque matin.
 MIN_HEALTHY_RUNS_PER_DAY = 3
+
+# Echeance du passage en cours, posee par main(). Permet de s'arreter proprement avant
+# le delai du workflow plutot que d'etre tue en pleine course : un passage tue ne
+# sauvegarde pas sa memoire, si bien que le passage suivant renvoie tout en double.
+_ECHEANCE: float | None = None
+
+
+def temps_ecoule() -> bool:
+    """True si le budget de temps du passage est epuise."""
+    return _ECHEANCE is not None and time.monotonic() >= _ECHEANCE
 
 try:
     from zoneinfo import ZoneInfo
@@ -509,19 +520,50 @@ def _digest_chunks(jobs: list[Job], limit: int = 3800) -> list[str]:
     return chunks
 
 
-def send_telegram(text: str) -> None:
-    token, chat_id = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
+def send_telegram(text: str) -> bool:
+    """Envoie un message. Ne lève JAMAIS : renvoie False en cas d'échec définitif.
+
+    Un message refusé ne doit pas interrompre le passage. Auparavant, une seule
+    réponse non-OK de Telegram faisait remonter une exception jusqu'au sommet :
+    les offres suivantes n'étaient pas envoyées, et la mémoire n'était pas écrite,
+    si bien que le passage suivant renvoyait tout en double.
+    """
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        log("  Telegram non configuré (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID).")
+        return False
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
-    for _ in range(3):
-        resp = requests.post(url, json=payload, timeout=30)
-        if resp.status_code == 429:
-            time.sleep(resp.json().get("parameters", {}).get("retry_after", 5) + 1)
+    for attempt in range(1, 5):
+        try:
+            resp = requests.post(url, json=payload, timeout=30)
+        except requests.RequestException as exc:
+            if attempt == 4:
+                log(f"  Telegram injoignable : {exc}")
+                return False
+            time.sleep(3 * attempt)
             continue
-        if not resp.ok:
-            raise RuntimeError(f"Telegram a refusé le message : {resp.status_code} {resp.text}")
-        return
-    raise RuntimeError("Telegram : trop de tentatives (429)")
+        if resp.ok:
+            return True
+        if resp.status_code == 429:
+            # Telegram indique lui-même le délai ; le corps n'est pas toujours du JSON.
+            wait = 5
+            try:
+                wait = int(resp.json().get("parameters", {}).get("retry_after", 5))
+            except (ValueError, AttributeError, TypeError):
+                pass
+            log(f"  Telegram limite le débit, attente de {wait}s")
+            time.sleep(min(wait, 60) + 1)
+            continue
+        if 500 <= resp.status_code < 600 and attempt < 4:
+            time.sleep(3 * attempt)
+            continue
+        # 400 : message mal formé. Inutile de réessayer, mais le passage continue.
+        log(f"  Telegram a refusé le message : HTTP {resp.status_code} {resp.text[:200]}")
+        return False
+    log("  Telegram : abandon après 4 tentatives.")
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -543,7 +585,14 @@ def collect(session: requests.Session, cfg: dict, rotation: int = 0) -> tuple[li
 
     locations = cfg["locations"]
     offset = rotation % len(locations) if locations else 0
+    tronque = False
     for loc in locations[offset:] + locations[:offset]:
+        if temps_ecoule():
+            # La rotation des villes garantit qu'une ville sacrifiee ici sera la
+            # premiere servie au passage suivant.
+            tronque = True
+            log(f"  Budget de temps epuise : collecte interrompue avant {loc['name']}.")
+            break
         terms = cfg["search_terms"] + loc.get("extra_terms", [])
         for name, fetch in sources.items():
             if name in blocked:
@@ -576,9 +625,14 @@ def collect(session: requests.Session, cfg: dict, rotation: int = 0) -> tuple[li
                 if name == "LinkedIn":
                     _pause()
 
-    if not any(st["ok"] for st in stats.values()):
+    # `tronque` : si le budget de temps s'est epuise, l'absence de resultat n'est pas
+    # un echec de source. Lever ici declenchait une fausse alerte « aucune source n'a
+    # repondu » alors que rien n'avait echoue.
+    if not any(st["ok"] for st in stats.values()) and not tronque:
         raise RuntimeError("Toutes les sources ont échoué.")
     failing = sorted(n for n, st in stats.items() if (st["failed"] and not st["ok"]) or n in blocked)
+    if tronque:
+        log("  Couverture partielle de ce passage (budget de temps).")
     return list(found.values()), failing
 
 
@@ -674,6 +728,11 @@ def main() -> int:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     session = requests.Session()
 
+    global _ECHEANCE
+    budget = int(cfg.get("max_runtime_minutes", 0))
+    if budget > 0:
+        _ECHEANCE = time.monotonic() + budget * 60
+
     rotation = int(state.get("rotation", 0))
     state["rotation"] = rotation + 1
 
@@ -686,7 +745,12 @@ def main() -> int:
         if not args.dry_run:
             record_run(state, failed=True)
             save_state(state)
-        return 1
+        # Code 0 volontairement : une source bloquee par LinkedIn ou une API
+        # momentanement indisponible sont des conditions EXTERNES, pas des pannes
+        # du code. Les marquer en echec rendait l'onglet Actions rouge sans qu'il
+        # y ait quoi que ce soit a corriger, et noyait les vraies erreurs. Le
+        # probleme reste signale par l'alerte Telegram et par le rapport quotidien.
+        return 0
     if failing:
         others = [n for n in enabled_sources() if n not in failing]
         suite = (f"Les autres sources ({', '.join(others)}) continuent."
@@ -704,6 +768,12 @@ def main() -> int:
     decided: list[Job] = []
     accepted: dict[str, Job] = {}
     for job in sorted(unseen, key=lambda j: (job_filter.priority(j), j.source != "LinkedIn")):
+        if temps_ecoule() and not fetcher.blocked:
+            # Les offres non evaluees ne sont pas memorisees : elles seront reprises
+            # au passage suivant. L'ordre de priorite garantit que ce sont les moins
+            # prometteuses qui restent.
+            fetcher.blocked = True
+            log("  Budget de temps epuise : lecture des annonces interrompue.")
         verdict, reason = job_filter.evaluate(job, fetcher)
         # Les offres retenues sont TOUJOURS tracees : sans cela, le journal d'un passage
         # reel ne dit pas ce qui a ete envoye, et seul un passage a blanc l'indiquait.
@@ -746,5 +816,33 @@ def main() -> int:
     return 0
 
 
+def _principal() -> int:
+    """Enveloppe `main` : une exception imprévue est signalée proprement au lieu
+    de remonter une trace d'appels brute, et le passage suivant reprendra.
+
+    Sans ce filet, un bogue ou une réponse inattendue d'une source faisait échouer
+    le passage sans message compréhensible sur Telegram.
+    """
+    try:
+        return main()
+    except KeyboardInterrupt:
+        log("Interrompu.")
+        return 130
+    except Exception as exc:  # noqa: BLE001 - on veut vraiment tout attraper ici
+        log(f"Erreur inattendue : {type(exc).__name__} : {exc}")
+        traceback.print_exc()
+        # On tente d'avertir, sans exiger que cela réussisse.
+        try:
+            etat = load_state()
+            # _alert_once applique lui-même la limite d'un avertissement par 24 h.
+            _alert_once(etat, datetime.now(timezone.utc).isoformat(timespec="seconds"), False,
+                        "⚠️ Agent d'alertes emploi : erreur inattendue lors du dernier passage "
+                        f"({type(exc).__name__}). Le passage suivant reprendra normalement ; "
+                        "consultez les logs si cela se répète.")
+        except Exception:
+            pass
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_principal())

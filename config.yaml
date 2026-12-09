@@ -37,6 +37,17 @@ adzuna_terms:
   - "infrastructure investment"
   - "infrastructure fund"
   - "project finance"
+  - "infrastructure private equity"
+  - "real assets"
+# 5 termes x 3 pays couverts = 15 appels par passage. Adzuna facture a l'appel, mais
+# GitHub n'execute que 3 a 5 passages par jour : le budget reste tres large. Adzuna est
+# le filet quand LinkedIn coupe, et ses extraits de description suffisent a trancher
+# sans lecture supplementaire de l'annonce.
+
+# Duree maximale d'un passage. L'agent cesse alors de collecter et envoie ce qu'il a
+# deja trouve, au lieu d'etre tue par le delai du workflow (timeout-minutes: 30), ce
+# qui ferait echouer le passage et perdrait l'ecriture de la memoire.
+max_runtime_minutes: 20
 
 # Villes surveillées.
 #   extra_terms : recherches supplémentaires propres à la ville (ex. intitulés en français)

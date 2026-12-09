@@ -1,16 +1,15 @@
 name: Job alerts
 
 on:
-  # PLANIFICATION DESACTIVEE le 2026-12-09 : l'agent tourne desormais en local, via le
-  # Planificateur de taches Windows (voir windows/install-task.ps1 et le README).
-  # Motif : LinkedIn refuse la lecture des annonces aux serveurs de GitHub, ce qui
-  # rendait l'agent quasi muet. Depuis un PC residentiel, la lecture passe.
-  #
-  # Laisser ces deux lignes commentees : les reactiver ferait tourner deux agents en
-  # parallele, avec des memoires separees, et chaque offre arriverait DEUX FOIS.
-  # schedule:
-  #   - cron: "7 * * * *"
-  workflow_dispatch: # bouton "Run workflow", pour un depannage ponctuel a la main
+  schedule:
+    # Toutes les heures. GitHub en abandonne la plupart sur les comptes gratuits
+    # (3 a 5 par jour en pratique) ; la fenetre de 14 h de config.yaml couvre les trous.
+    - cron: "7 * * * *"
+  workflow_dispatch: # bouton "Run workflow" pour lancer a la main
+
+# ATTENTION : si vous reactivez la tache Windows (windows/install-task.ps1), desactivez
+# cette planification. Les deux agents ont des memoires separees et chaque offre
+# arriverait DEUX FOIS.
 
 concurrency:
   group: job-alert
@@ -54,20 +53,42 @@ jobs:
       # `always()` : la mémoire doit être conservée même quand le passage échoue, sans quoi
       # l'horodatage du dernier avertissement serait perdu et les ⚠️ se répéteraient.
       - name: Save seen jobs
+        # `always()` : la memoire doit etre conservee meme si le passage a echoue, sans
+        # quoi l'horodatage du dernier avertissement serait perdu et les ⚠️ se repeteraient.
+        # `continue-on-error` : ne JAMAIS faire echouer le passage pour un probleme
+        # d'enregistrement. Les offres sont deja parties sur Telegram a ce stade ; au pire
+        # certaines seront renvoyees une fois au passage suivant.
         if: always()
+        continue-on-error: true
         run: |
+          set -u
           if [ -z "$(git status --porcelain seen_jobs.json)" ]; then
-            echo "Mémoire inchangée, rien à enregistrer."
+            echo "Memoire inchangee, rien a enregistrer."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen_jobs.json
-          git commit -m "Mémoire de l'agent [skip ci]"
-          # Un passage concurrent a pu pousser entre-temps : on rejoue par-dessus.
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
-            echo "Nouvelle tentative ($i)..."
-            sleep 5
+
+          for essai in 1 2 3 4 5; do
+            # On repart systematiquement de l'etat distant : en cas de divergence, la
+            # memoire distante fait foi et on y rejoue notre fichier. Un rebase sur un
+            # blob JSON entrerait sinon en conflit sans resolution possible.
+            git stash push --quiet -- seen_jobs.json 2>/dev/null || true
+            git fetch --quiet origin main || true
+            git reset --hard --quiet origin/main
+            git stash pop --quiet 2>/dev/null || git checkout --quiet stash@{0} -- seen_jobs.json 2>/dev/null || true
+
+            if [ -z "$(git status --porcelain seen_jobs.json)" ]; then
+              echo "Memoire identique a la version distante."
+              exit 0
+            fi
+            git add seen_jobs.json
+            git commit --quiet -m "Memoire de l'agent [skip ci]"
+            if git push --quiet origin HEAD:main 2>/dev/null; then
+              echo "Memoire enregistree (essai $essai)."
+              exit 0
+            fi
+            echo "Push refuse, nouvelle tentative ($essai)..."
+            sleep $((essai * 3))
           done
-          echo "::warning::Mémoire non enregistrée après 3 tentatives."
+          echo "::warning::Memoire non enregistree apres 5 tentatives. Certaines offres pourront etre renvoyees une fois."
