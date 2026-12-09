@@ -107,11 +107,45 @@ Copiez `.env.example` en `.env`, remplissez vos clés, puis vérifiez la connexi
 python job_alert.py --test
 ```
 
-Pour une exécution automatique toutes les heures (Planificateur de tâches Windows) :
+### Exécution automatique (Planificateur de tâches Windows)
 
-```bash
-schtasks /Create /SC HOURLY /TN "JobAlert" /TR "python C:\Users\natha\Documents\job-alert-agent\job_alert.py"
+C'est le mode **le plus fiable** : LinkedIn tolère beaucoup mieux une adresse résidentielle
+que les serveurs de GitHub, auxquels il refuse la lecture des annonces. Contrepartie :
+l'agent ne tourne que lorsque votre PC est allumé.
+
+Trois scripts dans `windows/`, à lancer depuis le dossier du projet. Aucun droit
+administrateur n'est requis, et aucun mot de passe n'est enregistré.
+
+```powershell
+.\windows\install-task.ps1
 ```
+
+Options : `-Minutes 30` pour accélérer le rythme, `-NomTache "..."` pour renommer la tâche.
+
+| Réglage | Valeur |
+|---|---|
+| Rythme | toutes les heures, dès l'ouverture de session (+ 2 min, le temps que le réseau monte) |
+| Rattrapage | oui — un passage manqué PC éteint est repris dès que possible |
+| Si un passage traîne | abandon au bout de 30 min, 2 nouvelles tentatives espacées de 5 min |
+| Mémoire | `%LOCALAPPDATA%\job-alert-agent\seen_jobs.json`, hors du dépôt |
+| Journaux | `logs/agent-AAAA-MM.log`, purgés après 6 mois |
+
+Pour tester sans rien envoyer sur Telegram, ou retirer la tâche :
+
+```powershell
+.\windows\run-agent.ps1 -DryRun -Heures 24
+```
+```powershell
+.\windows\uninstall-task.ps1
+```
+
+> **Désactivez la planification GitHub** avant de basculer. Les deux agents ont des mémoires
+> séparées : s'ils tournent ensemble, chaque offre arrive **deux fois**. Onglet Actions du
+> dépôt → *Job alerts* → bouton `...` → *Disable workflow*. `uninstall-task.ps1` rappelle
+> comment revenir en arrière.
+
+La variable d'environnement `JOB_ALERT_STATE` déplace la mémoire ; c'est ce qui permet aux
+deux modes de coexister sans se marcher dessus.
 
 ## Commandes utiles
 
@@ -157,8 +191,18 @@ schtasks /Create /SC HOURLY /TN "JobAlert" /TR "python C:\Users\natha\Documents\
 - **Anti-doublons** : chaque offre, retenue ou écartée, est mémorisée 30 jours (`seen_jobs.json`).
   Elle n'est donc évaluée qu'une fois, et une annonce n'est lue en entier qu'une seule fois. Une même
   offre repérée à la fois sur LinkedIn et sur Jooble n'est envoyée qu'une fois.
+- **Mémoire** : `seen_jobs.json` est **versionné dans le dépôt** et réécrit par le workflow à
+  chaque passage. Il l'était auparavant dans le cache d'Actions, que GitHub efface au bout de
+  7 jours : l'agent perdait alors tout souvenir, ce qui supprimait le rapport quotidien et
+  faisait répéter les avertissements. Ne remettez pas ce fichier dans `.gitignore`.
+- **Annonces non vérifiées** : quand LinkedIn refuse de livrer une annonce complète (fréquent
+  depuis les serveurs de GitHub), une offre dont l'intitulé porte déjà un signal
+  « infrastructure » est tout de même envoyée, avec la mention ❓ *« Retenue sur l'intitulé
+  seul »*. Les intitulés plus faibles (« Associate » seul) restent en attente du passage suivant.
+- **Cabinets d'avocats** : ils publient des « Project Finance Associate » qui sont des postes de
+  juriste, indiscernables sur le seul intitulé. La liste `exclude_employers` les écarte.
 - **Inactivité** : GitHub met en pause les tâches planifiées d'un dépôt public sans activité depuis
-  60 jours. Il suffit alors de cliquer sur « Enable workflow » dans l'onglet Actions.
+  60 jours. Les écritures de `seen_jobs.json` à chaque passage suffisent désormais à l'éviter.
 - La lecture automatisée des pages LinkedIn n'est pas prévue par leurs conditions d'utilisation.
   L'agent reste volontairement discret (quelques requêtes espacées, une fois par heure, sans compte),
   mais il est destiné à un usage personnel.

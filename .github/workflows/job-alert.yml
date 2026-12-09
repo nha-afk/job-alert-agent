@@ -1,15 +1,23 @@
 name: Job alerts
 
 on:
-  schedule:
-    # Toutes les heures. LinkedIn a durci ses limites : à 30 min, il coupait en cours de
-    # passage. GitHub peut retarder une exécution de quelques minutes.
-    - cron: "7 * * * *"
-  workflow_dispatch: # bouton "Run workflow" pour lancer à la main
+  # PLANIFICATION DESACTIVEE le 2026-12-09 : l'agent tourne desormais en local, via le
+  # Planificateur de taches Windows (voir windows/install-task.ps1 et le README).
+  # Motif : LinkedIn refuse la lecture des annonces aux serveurs de GitHub, ce qui
+  # rendait l'agent quasi muet. Depuis un PC residentiel, la lecture passe.
+  #
+  # Laisser ces deux lignes commentees : les reactiver ferait tourner deux agents en
+  # parallele, avec des memoires separees, et chaque offre arriverait DEUX FOIS.
+  # schedule:
+  #   - cron: "7 * * * *"
+  workflow_dispatch: # bouton "Run workflow", pour un depannage ponctuel a la main
 
 concurrency:
   group: job-alert
   cancel-in-progress: false
+
+permissions:
+  contents: write # pour réécrire seen_jobs.json (la mémoire de l'agent)
 
 jobs:
   run:
@@ -26,14 +34,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # Mémoire des offres déjà envoyées (évite les doublons d'un passage à l'autre)
-      - name: Restore seen jobs
-        uses: actions/cache/restore@v6
-        with:
-          path: seen_jobs.json
-          key: seen-jobs-${{ github.run_id }}
-          restore-keys: seen-jobs-
-
+      # La mémoire (seen_jobs.json) est versionnée dans le dépôt, et non plus dans le cache
+      # d'Actions : celui-ci est effacé après 7 jours, ce qui faisait tout oublier à l'agent
+      # (plus de rapport quotidien, et des avertissements répétés faute de garde-fou).
       - name: Search and notify
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -48,9 +51,23 @@ jobs:
           JOOBLE_API_KEY_ZA: ${{ secrets.JOOBLE_API_KEY_ZA }}
         run: python job_alert.py
 
+      # `always()` : la mémoire doit être conservée même quand le passage échoue, sans quoi
+      # l'horodatage du dernier avertissement serait perdu et les ⚠️ se répéteraient.
       - name: Save seen jobs
         if: always()
-        uses: actions/cache/save@v6
-        with:
-          path: seen_jobs.json
-          key: seen-jobs-${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --porcelain seen_jobs.json)" ]; then
+            echo "Mémoire inchangée, rien à enregistrer."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen_jobs.json
+          git commit -m "Mémoire de l'agent [skip ci]"
+          # Un passage concurrent a pu pousser entre-temps : on rejoue par-dessus.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            echo "Nouvelle tentative ($i)..."
+            sleep 5
+          done
+          echo "::warning::Mémoire non enregistrée après 3 tentatives."

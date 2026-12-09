@@ -1,4 +1,10 @@
 .env
-seen_jobs.json
 __pycache__/
 .venv/
+
+# seen_jobs.json n'est volontairement PAS ignoré : c'est la mémoire de l'agent, que le
+# workflow réécrit à chaque passage. Le cache d'Actions, utilisé auparavant, était effacé
+# au bout de 7 jours et faisait tout oublier à l'agent.
+
+# Journaux des passages locaux (Planificateur de taches Windows)
+logs/

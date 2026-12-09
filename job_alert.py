@@ -40,7 +40,9 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.yaml"
-STATE_PATH = ROOT / "seen_jobs.json"
+# La mémoire vit dans le dépôt par défaut (le workflow GitHub la versionne). En local,
+# JOB_ALERT_STATE la déplace hors du dépôt, pour ne pas salir le dossier de travail.
+STATE_PATH = Path(os.environ["JOB_ALERT_STATE"]) if os.getenv("JOB_ALERT_STATE") else ROOT / "seen_jobs.json"
 
 STATE_RETENTION_DAYS = 30
 MAX_MESSAGES_PER_RUN = 25
@@ -91,6 +93,7 @@ class Job:
     city: str
     posted: str = ""
     description: str = ""
+    unverified: bool = False  # retenue sur le seul intitulé, LinkedIn ayant refusé l'annonce
 
     @property
     def key(self) -> str:
@@ -361,6 +364,9 @@ class InfraFilter:
         self.context = compile_all("investment_context")
         self.desc_infra, self.desc_investment = compile_all("description_infra"), compile_all("description_investment")
         self.specialists = [re.compile(rf"\b{re.escape(_normalize(n))}\b") for n in cfg.get("infra_specialists", [])]
+        # Employeurs dont les postes sont systématiquement hors sujet (cabinets d'avocats).
+        self.excluded_employers = [re.compile(rf"\b{re.escape(_normalize(n))}\b")
+                                   for n in cfg.get("exclude_employers", [])]
         self.min_mentions = int(cfg.get("min_description_mentions", 2))
         self.places: set[str] = set()  # lieux acceptables, renseignés par set_places()
 
@@ -399,6 +405,12 @@ class InfraFilter:
         name = _normalize(company)
         return bool(name) and (bool(self.COMPANY_INFRA.search(name)) or any(p.search(name) for p in self.specialists))
 
+    def is_excluded_employer(self, company: str) -> bool:
+        """Un cabinet d'avocats publie des « Project Finance Associate » qui sont des
+        postes de juriste : rien dans l'intitulé ne les distingue d'un poste d'investisseur."""
+        name = _normalize(company)
+        return bool(name) and any(p.search(name) for p in self.excluded_employers)
+
     def evaluate(self, job: Job, get_description) -> tuple[bool | None, str]:
         """(verdict, raison). verdict = None si la description était nécessaire mais indisponible."""
         title = job.title
@@ -406,6 +418,8 @@ class InfraFilter:
             return False, "pas un poste d'analyst/associate"
         if _any(self.exclude, title):
             return False, "intitulé exclu"
+        if self.is_excluded_employer(job.company):
+            return False, "employeur hors sujet (cabinet d'avocats)"
         ailleurs = self.elsewhere(title)
         if ailleurs:
             return False, f"poste basé ailleurs ({ailleurs})"
@@ -420,6 +434,13 @@ class InfraFilter:
 
         desc = job.description or get_description(job)
         if desc is None:
+            # LinkedIn refuse de plus en plus la lecture des annonces, surtout depuis les
+            # serveurs de GitHub. Rester muet ferait manquer de vraies offres : quand
+            # l'intitulé porte déjà un signal « infrastructure », on la signale en la
+            # marquant comme non vérifiée. Les intitulés plus faibles restent en attente.
+            if infra_title:
+                job.unverified = True
+                return True, "intitulé infrastructure, annonce non vérifiée"
             return None, "description indisponible"
         # Les extraits Adzuna / Jooble sont courts : une seule mention suffit.
         needed = self.min_mentions if len(desc) > 1000 else 1
@@ -454,6 +475,7 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     cutoff = datetime.now(timezone.utc) - timedelta(days=STATE_RETENTION_DAYS)
     state["seen"] = {k: v for k, v in state["seen"].items() if _parse_iso(v) and _parse_iso(v) >= cutoff}
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
@@ -466,6 +488,9 @@ def format_job(job: Job) -> str:
         f"🌐 {e(job.source)}" + (f" · publié le {e(job.posted[:10])}" if job.posted else ""),
         f'🔗 <a href="{e(job.url, quote=True)}">Voir l\'offre</a>',
     ]
+    if job.unverified:
+        lines.append("❓ <i>Retenue sur l'intitulé seul : LinkedIn a refusé l'annonce, "
+                     "le lien reste à vérifier.</i>")
     return "\n".join(lines)
 
 
@@ -578,9 +603,15 @@ def record_run(state: dict, *, found: int = 0, evaluated: int = 0, sent: int = 0
     now_local = datetime.now(PARIS)
     today = now_local.date().isoformat()
     day = state.get("daily")
-    if day and day["date"] != today and now_local.hour >= REPORT_HOUR:
-        send_telegram(_format_report(day))
+    # La journée se clôt dès que la date change, indépendamment de l'heure du rapport :
+    # sinon les passages d'avant REPORT_HOUR seraient comptés sur la veille.
+    if day and day["date"] != today:
+        state["pending_report"] = day
         day = None
+    pending = state.get("pending_report")
+    if pending and now_local.hour >= REPORT_HOUR:
+        send_telegram(_format_report(pending))
+        state.pop("pending_report", None)
     if not day:
         day = {"date": today}
     # `setdefault` : un état écrit par une version antérieure n'a pas tous les compteurs.

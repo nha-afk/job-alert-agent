@@ -206,3 +206,48 @@ job_filter:
     - '\b(trading|trader|crypto\w*|sports|cash management|account analyst)\b'
     - '\b(investor services|managing associate|relationship manager|FP&A)\b'
     - '\b(vice president|VP|director|directeur|partner|head of)\b'
+
+  # Employeurs écartés quels que soient l'intitulé et la description. Les cabinets
+  # d'avocats publient des postes « Project Finance Associate » ou « Infrastructure
+  # Associate » qui sont des postes de juriste, indiscernables d'un poste d'investisseur
+  # sur le seul intitulé (vus en test : Clifford Chance, Pinsent Masons).
+  exclude_employers:
+    # Cabinets d'avocats
+    - Clifford Chance
+    - Pinsent Masons
+    - Linklaters
+    - Allen & Overy
+    - A&O Shearman
+    - Freshfields
+    - Hogan Lovells
+    - White & Case
+    - Norton Rose
+    - Herbert Smith
+    - Ashurst
+    - Latham & Watkins
+    - Baker McKenzie
+    - CMS Francis Lefebvre
+    - Gide Loyrette
+    - Bredin Prat
+    - Dentons
+    - DLA Piper
+    - Eversheds
+    - Simmons & Simmons
+    - Watson Farley
+    - Slaughter and May
+    - Milbank
+    - Skadden
+    - Shearman & Sterling
+    - Mayer Brown
+    - Orrick
+    - Osborne Clarke
+    - Stephenson Harwood
+    - Addleshaw Goddard
+    - Bird & Bird
+    - Fieldfisher
+    - Taylor Wessing
+    - McDermott Will
+    - Paul Hastings
+    - Cleary Gottlieb
+    - Weil Gotshal
+    - Kirkland & Ellis
