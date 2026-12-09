@@ -103,17 +103,21 @@
   "fp:infrastructure development partnerships associate|atoms": "2026-12-09T19:58:45+00:00",
   "fp:investment executive european infrastructure|madison hunt": "2026-12-09T19:58:45+00:00",
   "fp:analyst associate investment banking infrastructure london|moelis company": "2026-12-09T19:58:45+00:00",
-  "fp:associate capital markets|radiant": "2026-12-09T19:58:45+00:00"
+  "fp:associate capital markets|radiant": "2026-12-09T19:58:45+00:00",
+  "Adzuna:5996224166": "2026-12-09T20:57:49+00:00",
+  "LinkedIn:4499384622": "2026-12-09T20:57:49+00:00",
+  "LinkedIn:4497985933": "2026-12-09T20:57:49+00:00",
+  "LinkedIn:4499387385": "2026-12-09T20:57:49+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 2,
+ "rotation": 3,
  "daily": {
   "date": "2026-12-09",
-  "runs": 2,
+  "runs": 3,
   "failures": 0,
   "blocked": 1,
-  "found": 134,
-  "evaluated": 98,
+  "found": 167,
+  "evaluated": 102,
   "sent": 9
  }
 }
