@@ -299,17 +299,20 @@
   "Adzuna:5997276638": "2026-12-10T18:44:40+00:00",
   "Adzuna:5997272864": "2026-12-10T18:44:40+00:00",
   "Adzuna:5997277633": "2026-12-10T18:44:40+00:00",
-  "fp:real assets fund management associate macquarie group|macquarie group": "2026-12-10T18:44:40+00:00"
+  "fp:real assets fund management associate macquarie group|macquarie group": "2026-12-10T18:44:40+00:00",
+  "LinkedIn:4500879990": "2026-12-10T19:58:49+00:00",
+  "LinkedIn:4500887921": "2026-12-10T19:58:49+00:00",
+  "Adzuna:5998284913": "2026-12-10T19:58:49+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 6,
+ "rotation": 7,
  "daily": {
   "date": "2026-12-10",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
   "blocked": 0,
-  "found": 341,
-  "evaluated": 183,
+  "found": 478,
+  "evaluated": 186,
   "sent": 9
  }
 }
