@@ -302,13 +302,13 @@
   "fp:real assets fund management associate macquarie group|macquarie group": "2026-12-10T18:44:40+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 5,
+ "rotation": 6,
  "daily": {
   "date": "2026-12-10",
-  "runs": 2,
+  "runs": 3,
   "failures": 0,
   "blocked": 0,
-  "found": 203,
+  "found": 341,
   "evaluated": 183,
   "sent": 9
  }
