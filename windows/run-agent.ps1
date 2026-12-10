@@ -22,11 +22,26 @@ param(
     [switch]$DryRun,
     [int]$Heures = 0,
     # Dossier de travail, d'ou sont lus les identifiants (.env). Jamais modifie.
-    [string]$Projet = (Split-Path -Parent $PSScriptRoot),
+    # Resolu dans le corps du script, PAS ici : $PSScriptRoot y serait vide.
+    [string]$Projet = "",
     [string]$Depot = "https://github.com/nha-afk/job-alert-agent.git"
 )
 
 $ErrorActionPreference = "Stop"
+
+# $PSScriptRoot est VIDE quand il est evalue dans la valeur par defaut d'un parametre en
+# lancement non interactif (-File) : les variables automatiques du script ne sont pas encore
+# peuplees quand PowerShell lie les parametres. Split-Path levait alors une exception, avant
+# meme la mise en place du journal, donc sans laisser la moindre trace.
+if (-not $Projet) {
+    $racine = $PSScriptRoot
+    if (-not $racine -and $PSCommandPath) { $racine = Split-Path -Parent $PSCommandPath }
+    if (-not $racine -and $MyInvocation.MyCommand.Path) {
+        $racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+    }
+    if (-not $racine) { Write-Error 'Impossible de localiser le dossier du script.'; exit 5 }
+    $Projet = Split-Path -Parent $racine
+}
 
 $clone    = Join-Path $env:LOCALAPPDATA "job-alert-agent\repo"
 $journaux = Join-Path $Projet "logs"
@@ -35,6 +50,13 @@ $journal = Join-Path $journaux ("agent-{0}.log" -f (Get-Date -Format "yyyy-MM"))
 
 function Write-Journal([string]$texte) {
     Add-Content -Path $journal -Encoding utf8 -Value ("[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $texte)
+}
+
+# Filet de securite : une erreur fatale imprevue est consignee au lieu de disparaitre.
+trap {
+    Write-Journal "ECHEC INATTENDU : $($_.Exception.Message)"
+    Write-Journal "  ligne $($_.InvocationInfo.ScriptLineNumber) : $($_.InvocationInfo.Line.Trim())"
+    exit 1
 }
 
 function Invoke-Git {
