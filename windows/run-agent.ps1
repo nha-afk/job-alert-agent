@@ -120,6 +120,10 @@ try {
     # --- 3. Execution ---------------------------------------------------------
     $env:JOB_ALERT_STATE = Join-Path $clone "seen_jobs.json"
     $env:PYTHONIOENCODING = "utf-8"
+    # Sans ceci, Python tamponne sa sortie quand elle est redirigee et les lignes de journal
+    # arrivent par paquets de plusieurs kilo-octets : le journal retarde sur la realite, ce qui
+    # gene le diagnostic en direct et, si un passage est interrompu, perd les dernieres lignes.
+    $env:PYTHONUNBUFFERED = "1"
     # PowerShell decode la sortie d'un programme externe avec l'encodage de la console
     # et non celui du programme : sans cette ligne les accents arrivent mutiles.
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
