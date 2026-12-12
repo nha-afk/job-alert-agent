@@ -93,7 +93,14 @@ pays concerné fait foi.
 4. Allez dans l'onglet **Actions**, activez les workflows si GitHub le demande, puis ouvrez
    **Job alerts → Run workflow** pour un premier passage manuel.
 
-L'agent tourne ensuite automatiquement toutes les heures.
+L'agent tourne ensuite automatiquement toutes les 3 heures.
+
+> **Pourquoi 3 heures et non 1.** Un passage dure 5 à 10 minutes, à cause des temporisations
+> que LinkedIn impose. Au rythme horaire, mesuré le 11 décembre 2026 : sur 10 passages, 5 ont
+> été interrompus — 3 par la mise en veille du PC survenue en cours de route, 2 par un réseau
+> pas encore remonté après un réveil. Un rythme horaire sollicite en outre assez LinkedIn pour
+> que votre propre adresse finisse bloquée. La fenêtre de recherche étant de 14 heures, trois
+> heures d'écart ne font rien perdre.
 
 ## 4. Mode mixte : GitHub **et** votre PC Windows
 
@@ -135,11 +142,11 @@ administrateur n'est requis, et aucun mot de passe n'est enregistré.
 .\windows\install-task.ps1
 ```
 
-Options : `-Minutes 30` pour accélérer le rythme, `-NomTache "..."` pour renommer la tâche.
+Options : `-Minutes 60` pour accélérer le rythme, `-NomTache "..."` pour renommer la tâche.
 
 | Réglage | Valeur |
 |---|---|
-| Rythme | toutes les heures, dès l'ouverture de session (+ 2 min, le temps que le réseau monte) |
+| Rythme | toutes les 3 heures, dès l'ouverture de session (+ 2 min, le temps que le réseau monte) |
 | Rattrapage | oui — un passage manqué PC éteint est repris dès que possible |
 | Si un passage traîne | abandon au bout de 30 min, 2 nouvelles tentatives espacées de 5 min |
 | Mémoire | partagée avec GitHub via le dépôt (voir ci-dessous) |

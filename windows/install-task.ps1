@@ -1,7 +1,7 @@
 # Enregistre l'agent dans le Planificateur de taches Windows.
 #
 #   .\windows\install-task.ps1                   # toutes les heures
-#   .\windows\install-task.ps1 -Minutes 30       # toutes les 30 minutes
+#   .\windows\install-task.ps1 -Minutes 60       # toutes les heures
 #   .\windows\install-task.ps1 -ReveillerLePC    # reveille le PC endormi a chaque passage
 #
 # Aucun droit administrateur n'est requis.
@@ -18,7 +18,11 @@
 [CmdletBinding()]
 param(
     [ValidateRange(15, 720)]
-    [int]$Minutes = 60,
+    # 180 min, et non 60 : un passage dure 5 a 10 min a cause des temporisations
+    # LinkedIn, donc un rythme horaire multipliait les interruptions par mise en veille
+    # et sollicitait LinkedIn assez pour que votre adresse soit bloquee a son tour.
+    # Avec une fenetre de recherche de 14 h, trois heures d'ecart ne perdent rien.
+    [int]$Minutes = 180,
     [string]$NomTache = "Alertes emploi infrastructure",
     [string]$DossierTache = "\JobAlert\",
     [switch]$ReveillerLePC
@@ -134,4 +138,8 @@ Write-Host ""
 Write-Host "Premier passage immediat :" -ForegroundColor Cyan
 Write-Host ("  Start-ScheduledTask -TaskName '{0}' -TaskPath '{1}'" -f $NomTache, $DossierTache)
 Write-Host ""
-Write-Warning "Desactivez la planification GitHub, sans quoi les deux agents tourneront en parallele avec des memoires separees et chaque offre arrivera DEUX FOIS."
+# Mode mixte : GitHub et ce PC partagent leur memoire via le depot, donc les deux peuvent
+# tourner en parallele sans qu'aucune offre arrive deux fois. Il ne faut PAS desactiver la
+# planification GitHub : elle assure la couverture quand ce PC est eteint.
+Write-Host "Mode mixte : GitHub et ce PC partagent leur memoire via le depot."
+Write-Host "  Les deux peuvent tourner ensemble : aucune offre n'arrivera deux fois."

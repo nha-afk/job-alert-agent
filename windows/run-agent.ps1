@@ -60,10 +60,23 @@ trap {
 }
 
 function Invoke-Git {
-    # git ecrit ses informations sur la sortie d'erreur ; sans redirection, PowerShell
-    # les prendrait pour des erreurs fatales a cause de $ErrorActionPreference = "Stop".
-    $sortie = & git @args 2>&1
-    return @{ Code = $LASTEXITCODE; Sortie = ($sortie -join "`n") }
+    # git ecrit ses informations COURANTES sur la sortie d'erreur : l'en-tete "To <url>" de
+    # push, les messages de fetch, les avertissements. Sous $ErrorActionPreference = "Stop",
+    # PowerShell 5.1 enveloppe chacune de ces lignes dans un ErrorRecord et la rend FATALE.
+    # La redirection 2>&1 seule n'y suffit PAS : c'est ce qui interrompait un passage sur
+    # deux, soit a la poussee de la memoire, soit quand le reseau n'etait pas encore revenu
+    # apres une veille. On neutralise donc la preference le temps de l'appel, et on ramene
+    # les ErrorRecord a du texte. Aucune commande git ne peut plus interrompre un passage :
+    # l'appelant decide, au vu du code de retour.
+    $ancien = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $brut = & git @args 2>&1
+        $code = $LASTEXITCODE
+        $texte = (@($brut) | ForEach-Object { "$_" }) -join "`n"
+        return @{ Code = $code; Sortie = $texte }
+    }
+    finally { $ErrorActionPreference = $ancien }
 }
 
 # --- Python ------------------------------------------------------------------
