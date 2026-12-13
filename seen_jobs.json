@@ -510,17 +510,25 @@
   "fp:analyst investments onsite london|welltowertm inc nyse well": "2026-12-12T20:30:57+00:00",
   "Adzuna:6001689998": "2026-12-13T00:42:24+00:00",
   "Adzuna:6001695597": "2026-12-13T00:42:24+00:00",
-  "fp:project finance analyst|network recruitment": "2026-12-13T00:42:24+00:00"
+  "fp:project finance analyst|network recruitment": "2026-12-13T00:42:24+00:00",
+  "LinkedIn:4467551879": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4492910762": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4467562398": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4468619425": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4468609476": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4501730130": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4475233235": "2026-12-13T02:45:51+00:00",
+  "LinkedIn:4467542420": "2026-12-13T02:45:51+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 21,
+ "rotation": 22,
  "daily": {
   "date": "2026-12-13",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
-  "blocked": 0,
-  "found": 44,
-  "evaluated": 2,
+  "blocked": 1,
+  "found": 75,
+  "evaluated": 10,
   "sent": 1
  },
  "pending_report": {
