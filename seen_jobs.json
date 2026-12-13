@@ -559,17 +559,18 @@
   "Adzuna:6002338219": "2026-12-13T11:15:02+00:00",
   "Adzuna:6002337251": "2026-12-13T11:15:02+00:00",
   "Adzuna:6002332510": "2026-12-13T11:15:02+00:00",
-  "fp:banking finance associate 1 4pqe magic circle firm|lewis hunt": "2026-12-13T11:15:02+00:00"
+  "fp:banking finance associate 1 4pqe magic circle firm|lewis hunt": "2026-12-13T11:15:02+00:00",
+  "Adzuna:6002533524": "2026-12-13T17:25:54+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 25,
+ "rotation": 26,
  "daily": {
   "date": "2026-12-13",
-  "runs": 5,
+  "runs": 6,
   "failures": 0,
-  "blocked": 2,
-  "found": 201,
-  "evaluated": 50,
+  "blocked": 3,
+  "found": 225,
+  "evaluated": 51,
   "sent": 2
  }
 }
