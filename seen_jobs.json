@@ -507,11 +507,23 @@
   "LinkedIn:4474085349": "2026-12-12T20:30:57+00:00",
   "LinkedIn:4485330073": "2026-12-12T20:30:57+00:00",
   "fp:associate structured finance|lightsource bp": "2026-12-12T20:30:57+00:00",
-  "fp:analyst investments onsite london|welltowertm inc nyse well": "2026-12-12T20:30:57+00:00"
+  "fp:analyst investments onsite london|welltowertm inc nyse well": "2026-12-12T20:30:57+00:00",
+  "Adzuna:6001689998": "2026-12-13T00:42:24+00:00",
+  "Adzuna:6001695597": "2026-12-13T00:42:24+00:00",
+  "fp:project finance analyst|network recruitment": "2026-12-13T00:42:24+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 20,
+ "rotation": 21,
  "daily": {
+  "date": "2026-12-13",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 0,
+  "found": 44,
+  "evaluated": 2,
+  "sent": 1
+ },
+ "pending_report": {
   "date": "2026-12-12",
   "runs": 3,
   "failures": 0,
