@@ -562,13 +562,13 @@
   "fp:banking finance associate 1 4pqe magic circle firm|lewis hunt": "2026-12-13T11:15:02+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 24,
+ "rotation": 25,
  "daily": {
   "date": "2026-12-13",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
-  "blocked": 1,
-  "found": 158,
+  "blocked": 2,
+  "found": 201,
   "evaluated": 50,
   "sent": 2
  }
