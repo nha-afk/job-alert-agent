@@ -521,13 +521,13 @@
   "LinkedIn:4467542420": "2026-12-13T02:45:51+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 22,
+ "rotation": 23,
  "daily": {
   "date": "2026-12-13",
-  "runs": 2,
+  "runs": 3,
   "failures": 0,
   "blocked": 1,
-  "found": 75,
+  "found": 113,
   "evaluated": 10,
   "sent": 1
  },
