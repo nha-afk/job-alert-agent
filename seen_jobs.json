@@ -639,13 +639,13 @@
   "Adzuna:6003830082": "2026-12-14T14:50:20+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 29,
+ "rotation": 30,
  "daily": {
   "date": "2026-12-14",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
-  "blocked": 1,
-  "found": 112,
+  "blocked": 2,
+  "found": 114,
   "evaluated": 76,
   "sent": 0
  }
