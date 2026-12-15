@@ -919,11 +919,23 @@
   "LinkedIn:4501813573": "2026-12-15T20:23:37+00:00",
   "Adzuna:6005310107": "2026-12-15T20:23:37+00:00",
   "fp:analyste de financement de projets|amatch": "2026-12-15T20:23:37+00:00",
-  "fp:2027 blackstone credit and insurance infrastructure and asset based credit summer analyst london|blackstone": "2026-12-15T20:23:37+00:00"
+  "fp:2027 blackstone credit and insurance infrastructure and asset based credit summer analyst london|blackstone": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4501841642": "2026-12-15T23:23:37+00:00",
+  "LinkedIn:4502786474": "2026-12-15T23:23:37+00:00",
+  "LinkedIn:4500770984": "2026-12-15T23:23:37+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 40,
+ "rotation": 41,
  "daily": {
+  "date": "2026-12-16",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 0,
+  "found": 113,
+  "evaluated": 3,
+  "sent": 0
+ },
+ "pending_report": {
   "date": "2026-12-15",
   "runs": 9,
   "failures": 0,
