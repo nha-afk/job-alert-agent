@@ -903,17 +903,33 @@
   "LinkedIn:4494120351": "2026-12-15T17:23:36+00:00",
   "LinkedIn:4494007559": "2026-12-15T17:23:36+00:00",
   "fp:analyst associate infrastructure private equity responsible investment|stepstone group": "2026-12-15T17:23:36+00:00",
-  "fp:associate strategic advisory infrastructure|pjt partners": "2026-12-15T17:23:36+00:00"
+  "fp:associate strategic advisory infrastructure|pjt partners": "2026-12-15T17:23:36+00:00",
+  "LinkedIn:4501824013": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4436235068": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4501806932": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4440987718": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4502719695": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4502717605": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4483890580": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4496711930": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4502703454": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4432962858": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4502715652": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4484339738": "2026-12-15T20:23:37+00:00",
+  "LinkedIn:4501813573": "2026-12-15T20:23:37+00:00",
+  "Adzuna:6005310107": "2026-12-15T20:23:37+00:00",
+  "fp:analyste de financement de projets|amatch": "2026-12-15T20:23:37+00:00",
+  "fp:2027 blackstone credit and insurance infrastructure and asset based credit summer analyst london|blackstone": "2026-12-15T20:23:37+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 39,
+ "rotation": 40,
  "daily": {
   "date": "2026-12-15",
-  "runs": 8,
+  "runs": 9,
   "failures": 0,
   "blocked": 2,
-  "found": 664,
-  "evaluated": 187,
-  "sent": 11
+  "found": 785,
+  "evaluated": 201,
+  "sent": 13
  }
 }
