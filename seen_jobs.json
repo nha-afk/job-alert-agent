@@ -727,17 +727,26 @@
   "Adzuna:6004230351": "2026-12-14T23:23:36+00:00",
   "Adzuna:6004236481": "2026-12-14T23:23:36+00:00",
   "fp:associate infrastructure fund finance|general atlantic": "2026-12-14T23:23:36+00:00",
-  "fp:associate african infrastructure fundraising investor relations|african power platform": "2026-12-14T23:23:36+00:00"
+  "fp:associate african infrastructure fundraising investor relations|african power platform": "2026-12-14T23:23:36+00:00",
+  "LinkedIn:4500360184": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4501970462": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4501979151": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4501254317": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4502268422": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4500949037": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4500318566": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4502225156": "2026-12-15T02:23:36+00:00",
+  "LinkedIn:4500317778": "2026-12-15T02:23:36+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 32,
+ "rotation": 33,
  "daily": {
   "date": "2026-12-15",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
   "blocked": 0,
-  "found": 117,
-  "evaluated": 20,
+  "found": 224,
+  "evaluated": 29,
   "sent": 2
  },
  "pending_report": {
