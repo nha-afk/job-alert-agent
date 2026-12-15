@@ -742,17 +742,18 @@
   "Adzuna:6004128543": "2026-12-15T04:56:38+00:00",
   "Adzuna:6004471197": "2026-12-15T04:56:38+00:00",
   "Adzuna:6004485625": "2026-12-15T04:56:38+00:00",
-  "fp:mba summer associate 2027 power infrastructure|crossboundary": "2026-12-15T04:56:38+00:00"
+  "fp:mba summer associate 2027 power infrastructure|crossboundary": "2026-12-15T04:56:38+00:00",
+  "Adzuna:6004615956": "2026-12-15T05:23:36+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 34,
+ "rotation": 35,
  "daily": {
   "date": "2026-12-15",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
-  "blocked": 1,
-  "found": 242,
-  "evaluated": 34,
+  "blocked": 2,
+  "found": 260,
+  "evaluated": 35,
   "sent": 3
  },
  "pending_report": {
