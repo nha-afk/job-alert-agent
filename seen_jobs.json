@@ -1064,13 +1064,13 @@
   "Adzuna:6007129920": "2026-12-16T21:39:15+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 48,
+ "rotation": 49,
  "daily": {
   "date": "2026-12-16",
-  "runs": 8,
+  "runs": 9,
   "failures": 0,
-  "blocked": 4,
-  "found": 572,
+  "blocked": 5,
+  "found": 609,
   "evaluated": 137,
   "sent": 5
  }
