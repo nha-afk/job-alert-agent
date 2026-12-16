@@ -974,17 +974,31 @@
   "Adzuna:6006047941": "2026-12-16T08:23:36+00:00",
   "Adzuna:6006047945": "2026-12-16T08:23:36+00:00",
   "Adzuna:6006017841": "2026-12-16T08:23:36+00:00",
-  "fp:2027 blackstone credit and insurance private credit strategies summer analyst london|blackstone": "2026-12-16T08:23:36+00:00"
+  "fp:2027 blackstone credit and insurance private credit strategies summer analyst london|blackstone": "2026-12-16T08:23:36+00:00",
+  "Adzuna:6006249366": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006143982": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006151848": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006133619": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006137732": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006133594": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006173469": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006169893": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006170669": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006162655": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006161883": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006155808": "2026-12-16T12:15:42+00:00",
+  "Adzuna:6006157955": "2026-12-16T12:15:42+00:00",
+  "fp:investment associate senior investment analyst|elev8 recruitment services": "2026-12-16T12:15:42+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 45,
+ "rotation": 46,
  "daily": {
   "date": "2026-12-16",
-  "runs": 5,
+  "runs": 6,
   "failures": 0,
-  "blocked": 1,
-  "found": 407,
-  "evaluated": 53,
-  "sent": 2
+  "blocked": 2,
+  "found": 433,
+  "evaluated": 66,
+  "sent": 3
  }
 }
