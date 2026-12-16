@@ -1054,17 +1054,24 @@
   "Adzuna:6006820000": "2026-12-16T17:41:21+00:00",
   "Adzuna:6006821798": "2026-12-16T17:41:21+00:00",
   "fp:transport sector policy analyst|ebrd": "2026-12-16T17:41:21+00:00",
-  "fp:investment analyst associate|hc recruit": "2026-12-16T17:41:21+00:00"
+  "fp:investment analyst associate|hc recruit": "2026-12-16T17:41:21+00:00",
+  "LinkedIn:4501182106": "2026-12-16T21:39:15+00:00",
+  "LinkedIn:4503207866": "2026-12-16T21:39:15+00:00",
+  "LinkedIn:4503226015": "2026-12-16T21:39:15+00:00",
+  "LinkedIn:4503048941": "2026-12-16T21:39:15+00:00",
+  "LinkedIn:4503246159": "2026-12-16T21:39:15+00:00",
+  "Adzuna:6007184732": "2026-12-16T21:39:15+00:00",
+  "Adzuna:6007129920": "2026-12-16T21:39:15+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 47,
+ "rotation": 48,
  "daily": {
   "date": "2026-12-16",
-  "runs": 7,
+  "runs": 8,
   "failures": 0,
-  "blocked": 3,
-  "found": 529,
-  "evaluated": 130,
+  "blocked": 4,
+  "found": 572,
+  "evaluated": 137,
   "sent": 5
  }
 }
