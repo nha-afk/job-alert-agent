@@ -1267,13 +1267,13 @@
   "Adzuna:6008695278": "2026-12-17T20:51:20+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 56,
+ "rotation": 57,
  "daily": {
   "date": "2026-12-17",
-  "runs": 7,
+  "runs": 8,
   "failures": 0,
   "blocked": 3,
-  "found": 509,
+  "found": 631,
   "evaluated": 196,
   "sent": 7
  }
