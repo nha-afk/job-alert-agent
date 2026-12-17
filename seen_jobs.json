@@ -1064,8 +1064,17 @@
   "Adzuna:6007129920": "2026-12-16T21:39:15+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 49,
+ "rotation": 50,
  "daily": {
+  "date": "2026-12-17",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 1,
+  "found": 21,
+  "evaluated": 0,
+  "sent": 0
+ },
+ "pending_report": {
   "date": "2026-12-16",
   "runs": 9,
   "failures": 0,
