@@ -1280,26 +1280,25 @@
   "LinkedIn:4502460929": "2026-12-18T01:24:44+00:00",
   "Adzuna:6008943967": "2026-12-18T01:24:44+00:00",
   "Adzuna:6008938573": "2026-12-18T01:24:44+00:00",
-  "Adzuna:6008896700": "2026-12-18T01:24:44+00:00"
+  "Adzuna:6008896700": "2026-12-18T01:24:44+00:00",
+  "Adzuna:6009178061": "2026-12-18T08:01:58+00:00",
+  "LinkedIn:4502018169": "2026-12-18T08:01:58+00:00",
+  "Adzuna:6009321133": "2026-12-18T08:01:58+00:00",
+  "Adzuna:6009092076": "2026-12-18T08:01:58+00:00",
+  "Adzuna:6009095629": "2026-12-18T08:01:58+00:00",
+  "Adzuna:6009095601": "2026-12-18T08:01:58+00:00",
+  "Adzuna:6009095586": "2026-12-18T08:01:58+00:00",
+  "fp:transport sector policy analyst london gb|european bank for reconstruction development": "2026-12-18T08:01:58+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 58,
+ "rotation": 59,
  "daily": {
   "date": "2026-12-18",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
-  "blocked": 1,
-  "found": 69,
-  "evaluated": 16,
-  "sent": 0
- },
- "pending_report": {
-  "date": "2026-12-17",
-  "runs": 8,
-  "failures": 0,
-  "blocked": 3,
-  "found": 631,
-  "evaluated": 196,
-  "sent": 7
+  "blocked": 2,
+  "found": 83,
+  "evaluated": 23,
+  "sent": 1
  }
 }
