@@ -1402,17 +1402,28 @@
   "fp:private equity infrastructure investment associate|elev8": "2026-12-18T17:33:12+00:00",
   "fp:corporate banking associate power energy and commodity traders uk natural resources|citi": "2026-12-18T17:33:12+00:00",
   "fp:senior associate financial advisory and structured investments atbridge capital partners|arcen advisory limited": "2026-12-18T17:33:12+00:00",
-  "fp:investment associate senior investment analyst|elev8": "2026-12-18T17:33:12+00:00"
+  "fp:investment associate senior investment analyst|elev8": "2026-12-18T17:33:12+00:00",
+  "LinkedIn:4504149338": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4502965489": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4502552523": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4495820864": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4504151353": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4504159283": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4502552623": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4502963811": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4504156323": "2026-12-18T19:40:33+00:00",
+  "LinkedIn:4502556568": "2026-12-18T19:40:33+00:00",
+  "Adzuna:6010074451": "2026-12-18T19:40:33+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 65,
+ "rotation": 66,
  "daily": {
   "date": "2026-12-18",
-  "runs": 8,
+  "runs": 9,
   "failures": 0,
-  "blocked": 4,
-  "found": 481,
-  "evaluated": 128,
+  "blocked": 5,
+  "found": 584,
+  "evaluated": 139,
   "sent": 10
  }
 }
