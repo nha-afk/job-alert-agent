@@ -1333,13 +1333,13 @@
   "LinkedIn:4502513452": "2026-12-18T11:08:48+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 61,
+ "rotation": 62,
  "daily": {
   "date": "2026-12-18",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
   "blocked": 3,
-  "found": 217,
+  "found": 284,
   "evaluated": 64,
   "sent": 2
  }
