@@ -1329,17 +1329,18 @@
   "Adzuna:6009506040": "2026-12-18T11:04:56+00:00",
   "Adzuna:6009504004": "2026-12-18T11:04:56+00:00",
   "Adzuna:6009490111": "2026-12-18T11:04:56+00:00",
-  "fp:investment banking associate telco digital infra m a|dartmouth partners": "2026-12-18T11:04:56+00:00"
+  "fp:investment banking associate telco digital infra m a|dartmouth partners": "2026-12-18T11:04:56+00:00",
+  "LinkedIn:4502513452": "2026-12-18T11:08:48+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 60,
+ "rotation": 61,
  "daily": {
   "date": "2026-12-18",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
   "blocked": 3,
-  "found": 150,
-  "evaluated": 63,
+  "found": 217,
+  "evaluated": 64,
   "sent": 2
  }
 }
