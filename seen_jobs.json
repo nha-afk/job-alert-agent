@@ -1538,17 +1538,20 @@
   "LinkedIn:4504364423": "2026-12-19T19:44:56+00:00",
   "LinkedIn:4434997592": "2026-12-19T19:44:56+00:00",
   "fp:associate infrastructure real asset strategic portfolio and investment operations|stepstone group": "2026-12-19T19:44:56+00:00",
-  "fp:business services and transport analyst|citi": "2026-12-19T19:44:56+00:00"
+  "fp:business services and transport analyst|citi": "2026-12-19T19:44:56+00:00",
+  "LinkedIn:4504361578": "2026-12-19T22:56:38+00:00",
+  "LinkedIn:4504390037": "2026-12-19T22:56:38+00:00",
+  "Adzuna:6011575963": "2026-12-19T22:56:38+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 72,
+ "rotation": 73,
  "daily": {
   "date": "2026-12-19",
-  "runs": 6,
+  "runs": 7,
   "failures": 0,
   "blocked": 4,
-  "found": 330,
-  "evaluated": 122,
+  "found": 427,
+  "evaluated": 125,
   "sent": 3
  }
 }
