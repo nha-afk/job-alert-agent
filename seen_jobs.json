@@ -1504,17 +1504,19 @@
   "LinkedIn:4502581461": "2026-12-19T14:43:04+00:00",
   "Adzuna:6011179292": "2026-12-19T14:43:04+00:00",
   "Adzuna:6011303667": "2026-12-19T14:43:04+00:00",
-  "fp:investment banking infrastructure advisory senior associate london|jpmorganchase": "2026-12-19T14:43:04+00:00"
+  "fp:investment banking infrastructure advisory senior associate london|jpmorganchase": "2026-12-19T14:43:04+00:00",
+  "LinkedIn:4487781343": "2026-12-19T15:49:03+00:00",
+  "Adzuna:6011330710": "2026-12-19T15:49:03+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 70,
+ "rotation": 71,
  "daily": {
   "date": "2026-12-19",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
-  "blocked": 3,
-  "found": 184,
-  "evaluated": 90,
+  "blocked": 4,
+  "found": 234,
+  "evaluated": 92,
   "sent": 1
  }
 }
