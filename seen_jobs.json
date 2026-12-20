@@ -1541,11 +1541,25 @@
   "fp:business services and transport analyst|citi": "2026-12-19T19:44:56+00:00",
   "LinkedIn:4504361578": "2026-12-19T22:56:38+00:00",
   "LinkedIn:4504390037": "2026-12-19T22:56:38+00:00",
-  "Adzuna:6011575963": "2026-12-19T22:56:38+00:00"
+  "Adzuna:6011575963": "2026-12-19T22:56:38+00:00",
+  "LinkedIn:4495313118": "2026-12-20T01:48:37+00:00",
+  "LinkedIn:4504378658": "2026-12-20T01:48:37+00:00",
+  "LinkedIn:4469716978": "2026-12-20T01:48:37+00:00",
+  "LinkedIn:4486923465": "2026-12-20T01:48:37+00:00",
+  "fp:investment banking associate tmt|robertson wright": "2026-12-20T01:48:37+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 73,
+ "rotation": 74,
  "daily": {
+  "date": "2026-12-20",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 0,
+  "found": 62,
+  "evaluated": 4,
+  "sent": 1
+ },
+ "pending_report": {
   "date": "2026-12-19",
   "runs": 7,
   "failures": 0,
