@@ -1620,11 +1620,22 @@
   "fp:energy infrastructure senior associate energy project finance|greenberg traurig london": "2026-12-20T19:15:07+00:00",
   "LinkedIn:4504540267": "2026-12-20T20:23:37+00:00",
   "LinkedIn:4504540269": "2026-12-20T20:23:37+00:00",
-  "LinkedIn:4504535433": "2026-12-20T20:23:37+00:00"
+  "LinkedIn:4504535433": "2026-12-20T20:23:37+00:00",
+  "LinkedIn:4503617840": "2026-12-20T23:23:03+00:00",
+  "LinkedIn:4504548168": "2026-12-20T23:23:03+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 79,
+ "rotation": 80,
  "daily": {
+  "date": "2026-12-21",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 0,
+  "found": 58,
+  "evaluated": 2,
+  "sent": 0
+ },
+ "pending_report": {
   "date": "2026-12-20",
   "runs": 6,
   "failures": 0,
