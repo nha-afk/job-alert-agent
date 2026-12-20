@@ -1620,13 +1620,13 @@
   "fp:energy infrastructure senior associate energy project finance|greenberg traurig london": "2026-12-20T19:15:07+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 77,
+ "rotation": 78,
  "daily": {
   "date": "2026-12-20",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
   "blocked": 0,
-  "found": 192,
+  "found": 251,
   "evaluated": 74,
   "sent": 2
  }
