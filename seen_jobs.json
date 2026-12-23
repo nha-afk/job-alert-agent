@@ -2026,17 +2026,19 @@
   "Adzuna:6018499951": "2026-12-23T19:59:55+00:00",
   "Adzuna:6018493152": "2026-12-23T19:59:55+00:00",
   "fp:financial analyst all genders|skyborn renewables": "2026-12-23T19:59:55+00:00",
-  "fp:senior associate asset management advisor|mott macdonald": "2026-12-23T19:59:55+00:00"
+  "fp:senior associate asset management advisor|mott macdonald": "2026-12-23T19:59:55+00:00",
+  "Adzuna:6018744156": "2026-12-23T20:35:38+00:00",
+  "Adzuna:6018435503": "2026-12-23T20:35:38+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 103,
+ "rotation": 104,
  "daily": {
   "date": "2026-12-23",
-  "runs": 9,
+  "runs": 10,
   "failures": 0,
   "blocked": 1,
-  "found": 530,
-  "evaluated": 170,
+  "found": 653,
+  "evaluated": 172,
   "sent": 6
  }
 }
