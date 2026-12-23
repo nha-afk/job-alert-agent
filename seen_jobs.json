@@ -1858,26 +1858,27 @@
   "LinkedIn:4428143709": "2026-12-23T00:21:42+00:00",
   "LinkedIn:4503537666": "2026-12-23T00:21:42+00:00",
   "LinkedIn:4505409661": "2026-12-23T00:21:42+00:00",
-  "fp:associate asset management onsite london|welltowertm inc nyse well": "2026-12-23T00:21:42+00:00"
+  "fp:associate asset management onsite london|welltowertm inc nyse well": "2026-12-23T00:21:42+00:00",
+  "Adzuna:6017707510": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776273": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776293": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776230": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776226": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776249": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776251": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017776185": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017733859": "2026-12-23T07:06:15+00:00",
+  "Adzuna:6017707606": "2026-12-23T07:06:15+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 95,
+ "rotation": 96,
  "daily": {
   "date": "2026-12-23",
-  "runs": 1,
-  "failures": 0,
-  "blocked": 0,
-  "found": 59,
-  "evaluated": 7,
-  "sent": 1
- },
- "pending_report": {
-  "date": "2026-12-22",
-  "runs": 7,
+  "runs": 2,
   "failures": 0,
   "blocked": 1,
-  "found": 382,
-  "evaluated": 127,
-  "sent": 3
+  "found": 72,
+  "evaluated": 17,
+  "sent": 1
  }
 }
