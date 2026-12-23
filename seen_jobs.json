@@ -1850,11 +1850,28 @@
   "LinkedIn:4505431049": "2026-12-22T20:47:35+00:00",
   "LinkedIn:4504477296": "2026-12-22T20:47:35+00:00",
   "fp:analyste financiere financier f h h f analyste financements de projets|cic corporate institutional banking": "2026-12-22T20:47:35+00:00",
-  "fp:portfolio analyst infrastructure|kkr": "2026-12-22T20:47:35+00:00"
+  "fp:portfolio analyst infrastructure|kkr": "2026-12-22T20:47:35+00:00",
+  "LinkedIn:4505414442": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4503539830": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4505449239": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4505474742": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4428143709": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4503537666": "2026-12-23T00:21:42+00:00",
+  "LinkedIn:4505409661": "2026-12-23T00:21:42+00:00",
+  "fp:associate asset management onsite london|welltowertm inc nyse well": "2026-12-23T00:21:42+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 94,
+ "rotation": 95,
  "daily": {
+  "date": "2026-12-23",
+  "runs": 1,
+  "failures": 0,
+  "blocked": 0,
+  "found": 59,
+  "evaluated": 7,
+  "sent": 1
+ },
+ "pending_report": {
   "date": "2026-12-22",
   "runs": 7,
   "failures": 0,
