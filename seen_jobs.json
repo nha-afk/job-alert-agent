@@ -2249,17 +2249,24 @@
   "fp:portfolio management associate infrastructure evergreen fund global investor london uk|per": "2026-12-24T16:22:31+00:00",
   "fp:senior analyst asset management onsite london|welltowertm inc nyse well": "2026-12-24T16:22:31+00:00",
   "fp:global financial solutions analyst|mufg": "2026-12-24T16:22:31+00:00",
-  "fp:arquus cdi analyste financier h f|john cockerill": "2026-12-24T16:22:31+00:00"
+  "fp:arquus cdi analyste financier h f|john cockerill": "2026-12-24T16:22:31+00:00",
+  "LinkedIn:4462249172": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4505205715": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4505204575": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4506191402": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4473294224": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4505217354": "2026-12-24T21:56:41+00:00",
+  "LinkedIn:4506180987": "2026-12-24T21:56:41+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 107,
+ "rotation": 108,
  "daily": {
   "date": "2026-12-24",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
-  "blocked": 0,
-  "found": 432,
-  "evaluated": 209,
+  "blocked": 1,
+  "found": 477,
+  "evaluated": 216,
   "sent": 12
  }
 }
