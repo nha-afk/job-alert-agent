@@ -2353,17 +2353,30 @@
   "Adzuna:6021009473": "2026-12-25T17:38:17+00:00",
   "Adzuna:6020847864": "2026-12-25T17:38:17+00:00",
   "fp:associate strategic advisory power utilities and infrastructure|pjt partners": "2026-12-25T17:38:17+00:00",
-  "fp:analyst senior analyst asset management onsite london|welltowertm inc nyse well": "2026-12-25T17:38:17+00:00"
+  "fp:analyst senior analyst asset management onsite london|welltowertm inc nyse well": "2026-12-25T17:38:17+00:00",
+  "LinkedIn:4498562866": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4497291075": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4497284419": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4506378163": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4504280182": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4490332237": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4479167178": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4474616511": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4496939109": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4432786308": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4506362504": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4506357747": "2026-12-25T22:45:00+00:00",
+  "LinkedIn:4506358821": "2026-12-25T22:45:00+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 111,
+ "rotation": 112,
  "daily": {
   "date": "2026-12-25",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
   "blocked": 0,
-  "found": 187,
-  "evaluated": 94,
+  "found": 255,
+  "evaluated": 107,
   "sent": 3
  }
 }
