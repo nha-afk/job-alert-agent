@@ -2432,17 +2432,20 @@
   "LinkedIn:4473923422": "2026-12-26T16:15:24+00:00",
   "LinkedIn:4495317405": "2026-12-26T16:15:24+00:00",
   "LinkedIn:4472625285": "2026-12-26T16:15:24+00:00",
-  "fp:senior infrastructure development partnerships associate|atoms": "2026-12-26T16:15:24+00:00"
+  "fp:senior infrastructure development partnerships associate|atoms": "2026-12-26T16:15:24+00:00",
+  "LinkedIn:4075201426": "2026-12-26T17:23:39+00:00",
+  "LinkedIn:4488944242": "2026-12-26T17:23:39+00:00",
+  "LinkedIn:4472615848": "2026-12-26T17:23:39+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 116,
+ "rotation": 117,
  "daily": {
   "date": "2026-12-26",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
   "blocked": 0,
-  "found": 188,
-  "evaluated": 64,
+  "found": 259,
+  "evaluated": 67,
   "sent": 2
  }
 }
