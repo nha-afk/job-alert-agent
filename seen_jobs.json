@@ -2489,17 +2489,26 @@
   "LinkedIn:4505522281": "2026-12-27T14:25:39+00:00",
   "LinkedIn:4404499967": "2026-12-27T14:25:39+00:00",
   "LinkedIn:4456219430": "2026-12-27T14:25:39+00:00",
-  "fp:structured finance analyst|jac recruitment": "2026-12-27T14:25:39+00:00"
+  "fp:structured finance analyst|jac recruitment": "2026-12-27T14:25:39+00:00",
+  "LinkedIn:4446586798": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4428709847": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4504747320": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4223548338": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4472932518": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4472824495": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4474791086": "2026-12-27T19:37:28+00:00",
+  "LinkedIn:4473145303": "2026-12-27T19:37:28+00:00",
+  "fp:energy infrastructure senior associate|law absolute": "2026-12-27T19:37:28+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 121,
+ "rotation": 122,
  "daily": {
   "date": "2026-12-27",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
   "blocked": 1,
-  "found": 145,
-  "evaluated": 46,
-  "sent": 2
+  "found": 181,
+  "evaluated": 54,
+  "sent": 3
  }
 }
