@@ -2460,26 +2460,24 @@
   "Adzuna:6022213252": "2026-12-27T00:35:08+00:00",
   "Adzuna:6022208538": "2026-12-27T00:35:08+00:00",
   "Adzuna:6022268893": "2026-12-27T00:35:08+00:00",
-  "fp:renewable energy investment asset performance analyst|sigma connected group": "2026-12-27T00:35:08+00:00"
+  "fp:renewable energy investment asset performance analyst|sigma connected group": "2026-12-27T00:35:08+00:00",
+  "Adzuna:6022227806": "2026-12-27T07:02:01+00:00",
+  "Adzuna:6022204460": "2026-12-27T07:02:01+00:00",
+  "LinkedIn:4505507446": "2026-12-27T07:02:01+00:00",
+  "LinkedIn:4504725318": "2026-12-27T07:02:01+00:00",
+  "Adzuna:6022213093": "2026-12-27T07:02:01+00:00",
+  "Adzuna:6022424423": "2026-12-27T07:02:01+00:00",
+  "Adzuna:6022367993": "2026-12-27T07:02:01+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 119,
+ "rotation": 120,
  "daily": {
   "date": "2026-12-27",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
   "blocked": 0,
-  "found": 64,
-  "evaluated": 18,
+  "found": 96,
+  "evaluated": 25,
   "sent": 1
- },
- "pending_report": {
-  "date": "2026-12-26",
-  "runs": 6,
-  "failures": 0,
-  "blocked": 0,
-  "found": 314,
-  "evaluated": 73,
-  "sent": 2
  }
 }
