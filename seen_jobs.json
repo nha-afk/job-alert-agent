@@ -2501,26 +2501,18 @@
   "fp:energy infrastructure senior associate|law absolute": "2026-12-27T19:37:28+00:00",
   "LinkedIn:4481114951": "2026-12-27T23:42:53+00:00",
   "Adzuna:6023055918": "2026-12-28T06:00:07+00:00",
-  "Adzuna:6023128478": "2026-12-28T06:00:07+00:00"
+  "Adzuna:6023128478": "2026-12-28T06:00:07+00:00",
+  "Adzuna:6023645892": "2026-12-28T16:19:58+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 124,
+ "rotation": 125,
  "daily": {
   "date": "2026-12-28",
-  "runs": 2,
+  "runs": 3,
   "failures": 0,
-  "blocked": 2,
-  "found": 11,
-  "evaluated": 3,
+  "blocked": 3,
+  "found": 13,
+  "evaluated": 4,
   "sent": 0
- },
- "pending_report": {
-  "date": "2026-12-27",
-  "runs": 4,
-  "failures": 0,
-  "blocked": 1,
-  "found": 181,
-  "evaluated": 54,
-  "sent": 3
  }
 }
