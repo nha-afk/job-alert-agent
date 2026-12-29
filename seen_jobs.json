@@ -2570,17 +2570,20 @@
   "Adzuna:6024393231": "2026-12-29T12:05:53+00:00",
   "fp:senior associate infrastructure private equity mid market value add|flynn and chase": "2026-12-29T12:05:53+00:00",
   "fp:investment associate|virtus data centres": "2026-12-29T12:05:53+00:00",
-  "LinkedIn:4497401825": "2026-12-29T12:11:28+00:00"
+  "LinkedIn:4497401825": "2026-12-29T12:11:28+00:00",
+  "Adzuna:6024594217": "2026-12-29T17:07:39+00:00",
+  "Adzuna:6024588196": "2026-12-29T17:07:39+00:00",
+  "Adzuna:6024595570": "2026-12-29T17:07:39+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 129,
+ "rotation": 130,
  "daily": {
   "date": "2026-12-29",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
-  "blocked": 1,
-  "found": 140,
-  "evaluated": 65,
+  "blocked": 2,
+  "found": 149,
+  "evaluated": 68,
   "sent": 3
  }
 }
