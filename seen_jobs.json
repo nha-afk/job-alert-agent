@@ -2620,13 +2620,13 @@
   "Adzuna:6025881378": "2026-12-30T23:47:26+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 134,
+ "rotation": 135,
  "daily": {
   "date": "2026-12-31",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
-  "blocked": 1,
-  "found": 11,
+  "blocked": 2,
+  "found": 17,
   "evaluated": 6,
   "sent": 0
  },
