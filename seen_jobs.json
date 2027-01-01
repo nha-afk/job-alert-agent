@@ -2687,17 +2687,21 @@
   "Adzuna:6027760507": "2027-01-01T14:49:11+00:00",
   "Adzuna:6027545701": "2027-01-01T14:49:11+00:00",
   "fp:infrastructure investment banking associate m a tier 1 us investment bank|linear partners": "2027-01-01T14:49:11+00:00",
-  "fp:analyst strategic advisory|curshaw": "2027-01-01T14:49:11+00:00"
+  "fp:analyst strategic advisory|curshaw": "2027-01-01T14:49:11+00:00",
+  "Adzuna:6028180595": "2027-01-01T15:44:31+00:00",
+  "Adzuna:6028179717": "2027-01-01T15:44:31+00:00",
+  "Adzuna:6028179716": "2027-01-01T15:44:31+00:00",
+  "Adzuna:6028179724": "2027-01-01T15:44:31+00:00"
  },
  "last_error_alert": "2026-12-09T20:35:16+00:00",
- "rotation": 142,
+ "rotation": 143,
  "daily": {
   "date": "2027-01-01",
-  "runs": 3,
+  "runs": 4,
   "failures": 0,
-  "blocked": 3,
-  "found": 71,
-  "evaluated": 51,
+  "blocked": 4,
+  "found": 106,
+  "evaluated": 55,
   "sent": 2
  }
 }
